@@ -2,11 +2,25 @@ import connectDB from "@/db.js"
 import express, { type NextFunction, type Request, type Response } from "express";
 const app = express();
 import todoRoutes from "@/routes/todo.routes.js";
+import { User } from "./models/user.schema.js";
 
 app.use(express.json())
 app.use(express.urlencoded({ extended: true }));
 
 app.use("/api/todo", todoRoutes)
+app.post("/api/user/create", async (req: Request, res: Response, next: NextFunction) => {
+    const { name, email, password } = req.body;
+
+    if (!name || !email || !password) {
+        return res.status(400).json({ error: "Name, email, and password are required" });
+    }
+    try {
+        const user = await User.create({ name, email, password });
+        res.status(201).json({ message: "User created successfully", user });
+    } catch (err) {
+        next(err)
+    }
+})
 
 
 connectDB();

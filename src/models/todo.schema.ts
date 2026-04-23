@@ -1,4 +1,4 @@
-import mongoose from "mongoose";
+import mongoose, { Schema } from "mongoose";
 
 const todoSchema = new mongoose.Schema({
     title: {
@@ -16,6 +16,11 @@ const todoSchema = new mongoose.Schema({
     duration: {
         type: Number,
         required: true
+    },
+    userID: {
+        type: Schema.Types.ObjectId,
+        ref: "User",
+        required: true,
     }
 }, { timestamps: true })
 
